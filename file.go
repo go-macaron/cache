@@ -24,9 +24,6 @@ import (
 	"os"
 	"path/filepath"
 	"time"
-
-	"github.com/Unknwon/com"
-	"github.com/Unknwon/macaron"
 )
 
 // Item represents a cache item.
@@ -135,7 +132,11 @@ func (c *FileCacher) Decr(key string) error {
 
 // IsExist returns true if cached value exists.
 func (c *FileCacher) IsExist(key string) bool {
-	return com.IsExist(c.filepath(key))
+	fi, err := os.Stat(c.filepath(key))
+	if err != nil || fi.IsDir() {
+		return false
+	}
+	return true
 }
 
 // Flush deletes all cached data.
@@ -180,15 +181,17 @@ func (c *FileCacher) startGC() {
 }
 
 // StartAndGC starts GC routine based on config string settings.
-func (c *FileCacher) StartAndGC(opt Options) error {
+func (c *FileCacher) StartAndGC(opt Options) (err error) {
 	c.rootPath = opt.AdapterConfig
 	c.interval = opt.Interval
 
 	if !filepath.IsAbs(c.rootPath) {
-		c.rootPath = filepath.Join(macaron.Root, c.rootPath)
+		if c.rootPath, err = filepath.Abs(c.rootPath); err != nil {
+			return err
+		}
 	}
 
-	if err := os.MkdirAll(c.rootPath, os.ModePerm); err != nil {
+	if err = os.MkdirAll(c.rootPath, os.ModePerm); err != nil {
 		return err
 	}
 
