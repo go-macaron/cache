@@ -22,7 +22,7 @@ import (
 
 	"github.com/Unknwon/com"
 	"gopkg.in/ini.v1"
-	"gopkg.in/redis.v2"
+	"gopkg.in/redis.v3"
 
 	"github.com/go-macaron/cache"
 )
@@ -40,7 +40,7 @@ type RedisCacher struct {
 func (c *RedisCacher) Put(key string, val interface{}, expire int64) error {
 	key = c.prefix + key
 	if expire == 0 {
-		if err := c.c.Set(key, com.ToStr(val)).Err(); err != nil {
+		if err := c.c.Set(key, com.ToStr(val), 0).Err(); err != nil {
 			return err
 		}
 	} else {
@@ -48,7 +48,7 @@ func (c *RedisCacher) Put(key string, val interface{}, expire int64) error {
 		if err != nil {
 			return err
 		}
-		if err = c.c.SetEx(key, dur, com.ToStr(val)).Err(); err != nil {
+		if err = c.c.Set(key, com.ToStr(val), dur).Err(); err != nil {
 			return err
 		}
 	}
