@@ -32,19 +32,19 @@ func DecodeGob(data []byte, out *Item) error {
 }
 
 func Incr(val interface{}) (interface{}, error) {
-	switch val.(type) {
+	switch val := val.(type) {
 	case int:
-		val = val.(int) + 1
+		val++
 	case int32:
-		val = val.(int32) + 1
+		val++
 	case int64:
-		val = val.(int64) + 1
+		val++
 	case uint:
-		val = val.(uint) + 1
+		val++
 	case uint32:
-		val = val.(uint32) + 1
+		val++
 	case uint64:
-		val = val.(uint64) + 1
+		val++
 	default:
 		return val, errors.New("item value is not int-type")
 	}
@@ -52,28 +52,28 @@ func Incr(val interface{}) (interface{}, error) {
 }
 
 func Decr(val interface{}) (interface{}, error) {
-	switch val.(type) {
+	switch val := val.(type) {
 	case int:
-		val = val.(int) - 1
+		val--
 	case int32:
-		val = val.(int32) - 1
+		val--
 	case int64:
-		val = val.(int64) - 1
+		val--
 	case uint:
-		if val.(uint) > 0 {
-			val = val.(uint) - 1
+		if val > 0 {
+			val--
 		} else {
 			return val, errors.New("item value is less than 0")
 		}
 	case uint32:
-		if val.(uint32) > 0 {
-			val = val.(uint32) - 1
+		if val > 0 {
+			val--
 		} else {
 			return val, errors.New("item value is less than 0")
 		}
 	case uint64:
-		if val.(uint64) > 0 {
-			val = val.(uint64) - 1
+		if val > 0 {
+			val--
 		} else {
 			return val, errors.New("item value is less than 0")
 		}

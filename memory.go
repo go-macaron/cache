@@ -69,7 +69,9 @@ func (c *MemoryCacher) Get(key string) interface{} {
 		return nil
 	}
 	if item.hasExpired() {
-		go c.Delete(key)
+		go func() {
+			_ = c.Delete(key)
+		}()
 		return nil
 	}
 	return item.val
@@ -156,7 +158,7 @@ func (c *MemoryCacher) startGC() {
 	}
 
 	if c.items != nil {
-		for key, _ := range c.items {
+		for key := range c.items {
 			c.checkRawExpiration(key)
 		}
 	}
