@@ -142,13 +142,6 @@ func (c *MemoryCacher) checkRawExpiration(key string) {
 	}
 }
 
-func (c *MemoryCacher) checkExpiration(key string) {
-	c.lock.Lock()
-	defer c.lock.Unlock()
-
-	c.checkRawExpiration(key)
-}
-
 func (c *MemoryCacher) startGC() {
 	c.lock.Lock()
 	defer c.lock.Unlock()
