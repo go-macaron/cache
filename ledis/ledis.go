@@ -96,7 +96,7 @@ func (c *LedisCacher) IsExist(key string) bool {
 	if err == nil && count > 0 {
 		return true
 	}
-	_ = c.c.HDel(defaultHSetName, []byte(key))
+	_, _ = c.c.HDel(defaultHSetName, []byte(key))
 	return false
 }
 
